@@ -1,0 +1,358 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode variables - modern, with blue accents */
+    --background: 220 35% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 210 100% 50%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 100% 50%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 210 100% 50%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark mode variables - deeper blues and better contrast */
+    --background: 222 24% 10%;
+    --foreground: 213 31% 91%;
+
+    --card: 222 24% 12%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 222 24% 10%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 24% 15%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 222 24% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 210 100% 50%;
+    --accent-foreground: 213 31% 91%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 24% 18%;
+    --input: 222 24% 18%;
+    --ring: 210 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+  }
+  
+  .bg-transparent {
+    background-color: transparent !important;
+  }
+  
+  input {
+    @apply transition-all duration-200;
+  }
+  
+  button {
+    @apply transition-all duration-200;
+  }
+  
+  .glass-card {
+    @apply dark:bg-black/40 light:bg-gray-700/70 backdrop-blur-lg border border-white/10 dark:border-white/10 light:border-black/10;
+  }
+  
+  .neo-card {
+    @apply bg-[#11192a] border border-[#0d1424]/80 shadow-neo rounded-xl overflow-hidden backdrop-blur-sm;
+  }
+  
+  .empty-state {
+    @apply bg-secondary/70 backdrop-blur-sm rounded-lg p-8;
+  }
+  
+  .mobile-app-glow {
+    animation: glow-pulse 3s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow-pulse {
+    0% {
+      opacity: 0.5;
+      filter: blur(10px);
+    }
+    100% {
+      opacity: 0.8;
+      filter: blur(15px);
+    }
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-br from-cloudlock-blue via-cloudlock-blue/80 to-cloudlock-blue/60 bg-clip-text text-transparent;
+  }
+  
+  .blue-glow {
+    box-shadow: 0 0 15px rgba(0, 146, 255, 0.5);
+  }
+  
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+}
+
+.bg-cloudlock-navy {
+  @apply bg-background;
+}
+
+.bg-cloudlock-dark {
+  @apply bg-secondary;
+}
+
+.bg-cloudlock-darker {
+  @apply bg-secondary/80;
+}
+
+.search-container input {
+  @apply bg-cloudlock-dark/80 border-cloudlock-dark focus:border-cloudlock-blue focus:ring-1 focus:ring-cloudlock-blue;
+}
+
+.button-hover-effect {
+  @apply hover:translate-y-[-1px] hover:shadow-md;
+}
+
+.modern-input {
+  @apply bg-cloudlock-dark border-cloudlock-dark focus:border-cloudlock-blue focus:ring-1 focus:ring-cloudlock-blue rounded-xl px-4 py-3 text-foreground;
+}
+
+.modern-card {
+  @apply bg-cloudlock-dark border border-cloudlock-navy/50 shadow-neo rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+}
+
+.card-red {
+  @apply bg-gradient-to-br from-red-500 to-red-400;
+}
+.card-orange {
+  @apply bg-gradient-to-br from-orange-500 to-orange-400;
+}
+.card-amber {
+  @apply bg-gradient-to-br from-amber-500 to-amber-400;
+}
+.card-yellow {
+  @apply bg-gradient-to-br from-yellow-500 to-yellow-400;
+}
+.card-lime {
+  @apply bg-gradient-to-br from-lime-500 to-lime-400;
+}
+.card-green {
+  @apply bg-gradient-to-br from-green-500 to-green-400;
+}
+.card-emerald {
+  @apply bg-gradient-to-br from-emerald-500 to-emerald-400;
+}
+.card-teal {
+  @apply bg-gradient-to-br from-teal-500 to-teal-400;
+}
+.card-cyan {
+  @apply bg-gradient-to-br from-cyan-500 to-cyan-400;
+}
+.card-sky {
+  @apply bg-gradient-to-br from-sky-500 to-sky-400;
+}
+.card-blue {
+  @apply bg-gradient-to-br from-blue-500 to-blue-400;
+}
+.card-indigo {
+  @apply bg-gradient-to-br from-indigo-500 to-indigo-400;
+}
+.card-violet {
+  @apply bg-gradient-to-br from-violet-500 to-violet-400;
+}
+.card-purple {
+  @apply bg-gradient-to-br from-purple-500 to-purple-400;
+}
+.card-fuchsia {
+  @apply bg-gradient-to-br from-fuchsia-500 to-fuchsia-400;
+}
+.card-pink {
+  @apply bg-gradient-to-br from-pink-500 to-pink-400;
+}
+.card-rose {
+  @apply bg-gradient-to-br from-rose-500 to-rose-400;
+}
+.card-slate {
+  @apply bg-gradient-to-br from-slate-500 to-slate-400;
+}
+.card-gray {
+  @apply bg-gradient-to-br from-gray-500 to-gray-400;
+}
+.card-zinc {
+  @apply bg-gradient-to-br from-zinc-500 to-zinc-400;
+}
+.card-neutral {
+  @apply bg-gradient-to-br from-neutral-500 to-neutral-400;
+}
+.card-stone {
+  @apply bg-gradient-to-br from-stone-500 to-stone-400;
+}
+.card-black {
+  @apply bg-gradient-to-br from-gray-800 to-gray-900;
+}
+.card-white {
+  @apply bg-gradient-to-br from-gray-100 to-white;
+}
+
+.diamond-pattern {
+  background-image: 
+    repeating-linear-gradient(45deg, 
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(-45deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  background-size: 28.28px 28.28px;
+  animation: diamondMove 30s linear infinite;
+}
+
+@keyframes diamondMove {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 28.28px 28.28px, -28.28px -28.28px;
+  }
+}
+
+.theme-transition {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+.empty-vault-container {
+  @apply dark:bg-cloudlock-dark/80 bg-gray-300/70 backdrop-blur-sm rounded-xl p-8 border dark:border-gray-700/30 border-gray-400/50 shadow-neo;
+}
+
+.countdown-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-loader {
+  position: relative;
+  box-sizing: border-box;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  animation: spinner-wiggle 1.2s infinite;
+}
+
+.countdown-number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.spinner-loader:before,
+.spinner-loader:after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 4px solid transparent;
+  animation: spinner-spin 1.2s cubic-bezier(0.6, 0.2, 0, 0.8) infinite,
+    spinner-fade 1.2s linear infinite;
+}
+
+.spinner-loader:before {
+  border-top-color: #fff;
+}
+
+.spinner-loader:after {
+  border-top-color: #ff3d00;
+  animation-delay: 0.4s;
+}
+
+@keyframes spinner-spin {
+  100% { transform: rotate(360deg) }
+}
+
+@keyframes spinner-fade {
+  25%, 75% { opacity: 0.1 }
+  50% { opacity: 1 }
+}
+
+@keyframes spinner-wiggle {
+  0%, 100% { transform: rotate(0deg) }
+  50% { transform: rotate(5deg) }
+}
+
+/* Enhanced card shadows for all cards */
+.card, .neo-card, .modern-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Add hover lift effect to cards */
+.card:hover, .neo-card:hover, .modern-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Update shadow styles */
+.shadow-neo {
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), 0 4px 10px -4px rgba(0, 0, 0, 0.3);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+}
